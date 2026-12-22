@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>AZZA | Her Dream</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+background:#080b12;
+color:#fff;
+font-family:Montserrat,Arial,sans-serif;
+overflow-x:hidden;
+}
+
+:root{
+--pink:#ff78b5;
+--blue:#61c9ff;
+--silver:#dce8f1;
+}
+
+button{font-family:inherit}
+
+nav{
+position:absolute;
+top:0;
+width:100%;
+padding:23px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:5;
+}
+
+.logo{
+font-weight:900;
+letter-spacing:4px;
+color:white;
+font-size:18px;
+}
+
+.logo span{color:var(--pink)}
+
+.navtext{
+font-size:10px;
+letter-spacing:3px;
+color:#aeb8c7;
+}
+
+.hero{
+min-height:100vh;
+position:relative;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:100px 20px 60px;
+overflow:hidden;
+background:
+radial-gradient(ellipse at 50% 60%,#18334b 0%,transparent 45%),
+radial-gradient(ellipse at 50% 20%,#32152e 0%,transparent 60%),
+#080b12;
+}
+
+.hero:before{
+content:"";
+position:absolute;
+width:400px;
+height:400px;
+border:1px solid #ffffff0c;
+border-radius:50%;
+box-shadow:0 0 0 65px #ffffff05,0 0 0 130px #ffffff03;
+}
+
+.eyebrow{
+font-size:10px;
+letter-spacing:5px;
+color:var(--pink);
+margin-bottom:20px;
+z-index:1;
+}
+
+.hero h1{
+font-size:clamp(55px,13vw,120px);
+font-weight:900;
+letter-spacing:8px;
+line-height:1;
+background:linear-gradient(120deg,#fff,#ff9bc8,#7fcfff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+z-index:1;
+}
+
+.hero h2{
+font-size:12px;
+letter-spacing:6px;
+font-weight:400;
+color:#d4dce7;
+margin-top:20px;
+z-index:1;
+}
+
+.bike-wrap{
+width:100%;
+max-width:850px;
+margin:25px auto;
+position:relative;
+z-index:1;
+}
+
+.bike-wrap img{
+width:100%;
+height:330px;
+object-fit:contain;
+filter:drop-shadow(0 15px 35px #3e9acb55);
+animation:bikeFloat 4s ease-in-out infinite;
+}
+
+@keyframes bikeFloat{
+50%{transform:translateY(-9px)}
+}
+
+.glow{
+position:absolute;
+bottom:20px;
+left:20%;
+width:60%;
+height:30px;
+background:#3cb8ff;
+filter:blur(45px);
+opacity:.4;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+z-index:2;
+}
+
+.btn{
+padding:16px 26px;
+border:1px solid #ff83b8;
+background:linear-gradient(120deg,#c43f7b,#7e285f);
+color:white;
+font-size:10px;
+font-weight:700;
+letter-spacing:2px;
+cursor:pointer;
+border-radius:3px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 0 25px #ff78b566;
+}
+
+.btn.secondary{
+background:transparent;
+border-color:#64caff;
+}
+
+.hint{
+font-size:10px;
+color:#8794a7;
+margin-top:18px;
+}
+
+section{
+padding:100px 8%;
+position:relative;
+text-align:center;
+}
+
+.dark{background:#0b1019}
+
+.light{
+background:linear-gradient(140deg,#111a28,#16101e);
+}
+
+.label{
+font-size:10px;
+letter-spacing:5px;
+color:var(--blue);
+margin-bottom:20px;
+}
+
+.heading{
+font-size:clamp(28px,6vw,52px);
+font-weight:900;
+margin-bottom:20px;
+}
+
+.heading span{color:var(--pink)}
+
+.description{
+max-width:650px;
+margin:0 auto;
+color:#aeb8c7;
+font-size:13px;
+line-height:2.1;
+font-weight:300;
+}
+
+.divider{
+height:1px;
+width:70px;
+background:linear-gradient(90deg,var(--blue),var(--pink));
+margin:25px auto;
+}
+
+.garage{
+max-width:950px;
+margin:45px auto 0;
+border:1px solid #ffffff15;
+background:#ffffff05;
+padding:15px;
+position:relative;
+}
+
+.garage img{
+width:100%;
+height:350px;
+object-fit:cover;
+object-position:center;
+}
+
+.garage-caption{
+padding:20px;
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:12px;
+color:#aeb8c7;
+font-size:10px;
+letter-spacing:2px;
+}
+
+.specs{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+max-width:750px;
+gap:12px;
+margin:40px auto 0;
+}
+
+.spec{
+padding:25px 10px;
+border:1px solid #ffffff15;
+background:#ffffff05;
+}
+
+.spec strong{
+display:block;
+font-size:19px;
+color:var(--pink);
+margin-bottom:10px;
+}
+
+.spec small{
+font-size:9px;
+letter-spacing:1px;
+color:#9ba8b8;
+}
+
+.dashboard{
+width:230px;
+height:230px;
+border:3px solid #60c8ff;
+border-radius:50%;
+margin:40px auto;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+box-shadow:0 0 35px #54bfff44,inset 0 0 25px #54bfff22;
+position:relative;
+}
+
+.dashboard:after{
+content:"";
+position:absolute;
+inset:10px;
+border:1px dashed #ffffff33;
+border-radius:50%;
+}
+
+.speed{
+font-size:55px;
+font-weight:900;
+color:#fff;
+z-index:1;
+}
+
+.unit{
+font-size:9px;
+letter-spacing:4px;
+color:var(--blue);
+z-index:1;
+}
+
+.speed-controls{
+margin-top:10px;
+}
+
+.message-box{
+max-width:650px;
+margin:35px auto;
+padding:35px 25px;
+border:1px solid #ff78b555;
+background:linear-gradient(140deg,#291324,#10101a);
+line-height:2.2;
+font-size:13px;
+color:#e8dce5;
+}
+
+.message-box strong{color:var(--pink)}
+
+.gift{
+width:120px;
+height:120px;
+border:1px solid var(--pink);
+background:#ffffff08;
+font-size:55px;
+border-radius:50%;
+margin:35px auto;
+display:grid;
+place-items:center;
+cursor:pointer;
+box-shadow:0 0 35px #ff78b533;
+animation:giftPulse 2s infinite;
+}
+
+@keyframes giftPulse{
+50%{transform:scale(1.08);box-shadow:0 0 50px #ff78b566}
+}
+
+#giftText{
+max-width:650px;
+margin:25px auto;
+padding:30px;
+background:#ffffff08;
+border:1px solid #ff78b555;
+line-height:2;
+font-size:13px;
+}
+
+.hidden{display:none!important}
+
+.road{
+background:
+linear-gradient(#0b1019cc,#0b1019ee),
+url("r1m.jpg") center/cover fixed;
+min-height:75vh;
+}
+
+.final{
+min-height:100vh;
+background:radial-gradient(ellipse at center,#32152d,#080b12 70%);
+}
+
+.final h1{
+font-size:clamp(60px,15vw,120px);
+color:var(--pink);
+font-weight:900;
+letter-spacing:8px;
+text-shadow:0 0 40px #ff78b566;
+}
+
+.final p{
+max-width:550px;
+margin:25px auto;
+line-height:2;
+color:#d4dce7;
+font-size:14px;
+}
+
+footer{
+padding:30px;
+text-align:center;
+background:#05070c;
+font-size:9px;
+letter-spacing:3px;
+color:#8e9baa;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+pointer-events:none;
+z-index:10;
+animation:rise 5s linear forwards;
+}
+
+@keyframes rise{
+to{transform:translateY(-110vh) rotate(300deg);opacity:0}
+}
+
+@media(max-width:600px){
+section{padding:80px 20px}
+.bike-wrap img{height:230px}
+.garage img{height:230px}
+.specs{grid-template-columns:1fr}
+.navtext{font-size:8px;letter-spacing:1px}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="engine" src="engine.mp3" loop preload="auto"></audio>
+
+<nav>
+<div class="logo">AZZA<span>®</span></div>
+<div class="navtext">A DREAM EXPERIENCE</div>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="eyebrow">A WORLD CREATED JUST FOR YOU</div>
+
+<h1>AZZA</h1>
+
+<h2>HER DREAM. HER STORY. HER WORLD.</h2>
+
+<div class="bike-wrap">
+<div class="glow"></div>
+<img src="r1m.jpg" alt="Yamaha R1M - Azza's dream bike">
+</div>
+
+<div class="actions">
+<button class="btn" onclick="toggleEngine()">START ENGINE ◉</button>
+<button class="btn secondary" onclick="go('dream')">EXPLORE YOUR DREAM ↓</button>
+</div>
+
+<div class="hint" id="soundStatus">A LITTLE SURPRISE IS WAITING FOR YOU.</div>
+
+</div>
+
+<!-- DREAM -->
+
+<section id="dream" class="dark">
+
+<div class="label">01 / THE DREAM</div>
+
+<div class="heading">NOT JUST A <span>MOTORCYCLE.</span></div>
+
+<p class="description">
+Some people dream about places.
+Some dream about adventures.
+And some have a special dream that makes their eyes shine.
+</p>
+
+<div class="garage">
+<img src="r1m.jpg" alt="Yamaha R1M">
+<div class="garage-caption">
+<span>YAMAHA R1M</span>
+<span>AZZA'S DREAM MACHINE ❤️</span>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<p class="description">
+I know this is something you love.
+I hope one day you get to stand beside your dream,
+touch the handlebars, start the engine,
+and enjoy every second of that moment.
+</p>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="light" id="dashboard">
+
+<div class="label">02 / DREAM DASHBOARD</div>
+
+<div class="heading">YOUR DREAM HAS <span>NO LIMITS.</span></div>
+
+<p class="description">
+Every dream starts somewhere.
+Press the accelerator and watch your dream come alive.
+</p>
+
+<div class="dashboard">
+<div class="speed" id="speed">000</div>
+<div class="unit">DREAM MODE</div>
+</div>
+
+<div class="speed-controls">
+<button class="btn" onclick="accelerate()">ACCELERATE ⚡</button>
+<button class="btn secondary" onclick="resetSpeed()">RESET</button>
+</div>
+
+<p class="description" id="speedText">
+Waiting for your first acceleration...
+</p>
+
+</section>
+
+<!-- PERSONAL MESSAGE -->
+
+<section class="dark" id="letter">
+
+<div class="label">03 / A LETTER FOR YOU</div>
+
+<div class="heading">DEAR <span>AZZA...</span></div>
+
+<div class="message-box">
+
+I made this little world because I wanted
+to create something connected to you
+and something that makes you smile.
+
+I know how much you love the Yamaha R1M.
+
+And I hope that one day you get the chance
+to live that dream exactly the way you imagined it.
+
+You deserve happiness, beautiful memories,
+and a life full of things that make you smile.
+
+<strong>Never stop believing in your dreams. ❤️</strong>
+
+</div>
+
+</section>
+
+<!-- APOLOGY -->
+
+<section class="light" id="apology">
+
+<div class="label">04 / SOMETHING FROM MY HEART</div>
+
+<div class="heading">A LITTLE <span>APOLOGY.</span></div>
+
+<div class="message-box">
+
+Azza,
+
+I know that sometimes I make mistakes.
+I know that sometimes my words or actions
+may not be the way they should be.
+
+I'm not here to make excuses.
+
+I just want to tell you that I'm genuinely sorry
+if I made you feel bad or hurt your feelings.
+
+You deserve to be treated with kindness,
+respect and honesty.
+
+I hope that one day you can forgive me.
+
+<strong>And I hope this little gift makes you smile. ❤️</strong>
+
+</div>
+
+</section>
+
+<!-- SECRET GIFT -->
+
+<section class="dark" id="gift">
+
+<div class="label">05 / THE SECRET</div>
+
+<div class="heading">A GIFT <span>FOR YOU.</span></div>
+
+<p class="description">
+Not everything special comes wrapped in paper.
+Some surprises are made with feelings.
+</p>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<p class="description">TAP THE BOX TO DISCOVER YOUR SURPRISE</p>
+
+<div id="giftText" class="hidden">
+
+<div style="font-size:45px">🌹</div>
+
+<h2 style="color:#ff78b5;margin:15px">FOR AZZA</h2>
+
+<p>
+Maybe today I cannot put the keys
+of your dream Yamaha R1M in your hands.
+
+But I hope life gives you that beautiful moment.
+
+Until then, keep smiling,
+keep dreaming, and never lose the passion
+that makes you who you are.
+</p>
+
+<h3 style="color:#ff78b5;margin-top:20px">
+YOU DESERVE YOUR DREAM. ❤️
+</h3>
+
+</div>
+
+</section>
+
+<!-- ROAD -->
+
+<section class="road" id="future">
+
+<div class="label">06 / THE FUTURE</div>
+
+<div class="heading">ONE DAY. <span>YOUR DAY.</span></div>
+
+<p class="description">
+Imagine the road ahead.
+The beautiful sunset.
+The sound of your dream motorcycle.
+And you, finally living the dream
+you always wanted.
+</p>
+
+<p style="margin-top:35px;color:#ff9bc9;letter-spacing:2px;font-size:12px">
+YOUR STORY IS ONLY BEGINNING...
+</p>
+
+<button class="btn" onclick="complete()">SEE THE FINAL SURPRISE ✨</button>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final hidden" id="final">
+
+<div class="eyebrow">MISSION COMPLETE</div>
+
+<div style="font-size:60px;margin:25px">🏍️</div>
+
+<h1>AZZA</h1>
+
+<h2 style="letter-spacing:4px;color:#fff;font-size:13px">
+DREAM WITHOUT LIMITS.
+</h2>
+
+<p>
+A beautiful dream.
+A beautiful heart.
+And a future full of possibilities.
+</p>
+
+<div class="divider"></div>
+
+<p style="color:#ff9bc9;font-size:17px">
+"May you one day ride the dream
+that makes your heart happy."
+</p>
+
+<div style="font-size:35px;margin-top:25px">❤️</div>
+
+<p style="font-size:10px;letter-spacing:3px">
+MADE WITH LOVE FOR AZZA
+</p>
+
+</section>
+
+<footer>
+AZZA DREAM EXPERIENCE © 2026
+</footer>
+
+<script>
+
+let speed=0;
+let giftOpened=false;
+
+const engine=document.getElementById("engine");
+
+function go(id){
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+});
+}
+
+function toggleEngine(){
+
+const status=document.getElementById("soundStatus");
+
+if(engine.paused){
+
+engine.play().then(()=>{
+status.innerText="ENGINE STARTED 🏍️❤️";
+}).catch(()=>{
+status.innerText="Please tap again to play the engine sound.";
+});
+
+}else{
+
+engine.pause();
+status.innerText="ENGINE STOPPED.";
+
+}
+
+}
+
+function accelerate(){
+
+speed+=Math.floor(Math.random()*45)+20;
+
+if(speed>299)speed=299;
+
+document.getElementById("speed").innerText=
+String(speed).padStart(3,"0");
+
+let msg="Keep going. Your dream is waiting! ❤️";
+
+if(speed>=100)msg="Your dreams are getting closer! ✨";
+if(speed>=200)msg="NEVER STOP DREAMING, AZZA! 💗";
+if(speed===299)msg="DREAM WITHOUT LIMITS. 🏍️";
+
+document.getElementById("speedText").innerText=msg;
+
+}
+
+function resetSpeed(){
+
+speed=0;
+document.getElementById("speed").innerText="000";
+document.getElementById("speedText").innerText=
+"Ready for another journey? ❤️";
+
+}
+
+function openGift(){
+
+const gift=document.getElementById("giftText");
+
+gift.classList.remove("hidden");
+
+if(!giftOpened){
+giftOpened=true;
+
+for(let i=0;i<35;i++){
+setTimeout(createHeart,i*100);
+}
+
+}
+
+gift.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+}
+
+function complete(){
+
+const final=document.getElementById("final");
+
+final.classList.remove("hidden");
+
+for(let i=0;i<60;i++){
+setTimeout(createHeart,i*90);
+}
+
+final.scrollIntoView({behavior:"smooth"});
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerText=["❤️","💗","✨","🌹","💕"][
+Math.floor(Math.random()*5)
+];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(15+Math.random()*22)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+}
+
+</script>
+
+</body>
+</html>
